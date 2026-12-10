@@ -1252,7 +1252,7 @@ class SequenceLoader():
                     for n in range(N):
                         for child, enabled in [("point", log_points), ("line", log_line_strips), ("error", log_error_lines)]:
                             if enabled:
-                                rr.log(entity_format_str.format(f"track-{n}/{child}"), rr.Clear())
+                                rr.log(entity_format_str.format(f"track-{n}/{child}"), rr.Clear(recursive=False))
                         for t in range(query_timestep[n], T):
                             rr.set_time("frame", duration=t / 12)
 
