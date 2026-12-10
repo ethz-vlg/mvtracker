@@ -1,5 +1,5 @@
 # Minimal runtime
-numpy==1.24.3
+numpy==1.26.4
 huggingface-hub==0.30.2
 easydict==1.13
 pandas==2.2.2
@@ -14,7 +14,7 @@ kornia==0.7.3
 flow-vis==0.1
 moviepy==1.0.3
 mediapy==1.2.0
-rerun-sdk==0.21.0
+rerun-sdk[numpy1]==0.46.0
 
 # Training / baselines
 torchdata==0.11.0

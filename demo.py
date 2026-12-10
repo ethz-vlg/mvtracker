@@ -3,7 +3,7 @@ import os
 import warnings
 
 import numpy as np
-import rerun as rr  # pip install rerun-sdk==0.21.0
+import rerun as rr  # pip install rerun-sdk==0.46.0
 import torch
 from huggingface_hub import hf_hub_download
 
@@ -21,7 +21,7 @@ def main():
             "If 'spawn', make sure a rerun window can be spawned in your environment. "
             "If 'stream', make sure a rerun instance is running at port 9876. "
             "If 'save', the recording will be saved to a `.rrd` file that can be drag-and-dropped into "
-            "a running rerun viewer, including the online viewer at https://app.rerun.io/version/0.21.0. "
+            "a running rerun viewer, including the online viewer at https://app.rerun.io/version/0.46.0. "
             "For the online viewer, you want to create low memory-usage recordings with --lightweight."
         ),
     )
@@ -30,7 +30,7 @@ def main():
         action="store_true",
         help=(
             "Use lightweight rerun logging (less memory usage). This is recommended if you want to "
-            "view the recording in the online Rerun viewer at https://app.rerun.io/version/0.21.0."
+            "view the recording in the online Rerun viewer at https://app.rerun.io/version/0.46.0."
         ),
     )
     p.add_argument(
