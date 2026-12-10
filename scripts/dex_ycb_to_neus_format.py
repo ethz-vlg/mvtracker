@@ -1250,7 +1250,9 @@ class SequenceLoader():
                     assert colors.shape == (N, 4)
 
                     for n in range(N):
-                        rr.log(entity_format_str.format(f"track-{n}"), rr.Clear(recursive=True))
+                        for child, enabled in [("point", log_points), ("line", log_line_strips), ("error", log_error_lines)]:
+                            if enabled:
+                                rr.log(entity_format_str.format(f"track-{n}/{child}"), rr.Clear())
                         for t in range(query_timestep[n], T):
                             rr.set_time("frame", duration=t / 12)
 

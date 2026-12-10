@@ -114,7 +114,9 @@ def log_tracks_to_rerun(
 
     for n in range(N):
         track_name = track_names[n] if track_names is not None else f"track-{n}"
-        rr.log(entity_format_str.format(track_name), rr.Clear(recursive=True))
+        for child, enabled in [("point", log_points), ("line", log_line_strips), ("error", log_error_lines)]:
+            if enabled:
+                rr.log(entity_format_str.format(f"{track_name}/{child}"), rr.Clear())
         for t in range(query_timestep[n], T):
             rr.set_time("frame", duration=t / fps)
 

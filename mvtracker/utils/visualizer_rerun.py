@@ -208,7 +208,9 @@ def _log_tracks_to_rerun(
 
     for n in range(N):
         track_name = track_names[n] if track_names is not None else f"track-{n}"
-        rr.log(entity_format_str.format(track_name), rr.Clear(recursive=True))
+        for child, enabled in [("point", log_points), ("line", log_line_strips), ("error", log_error_lines)]:
+            if enabled:
+                rr.log(entity_format_str.format(f"{track_name}/{child}"), rr.Clear())
         for t in range(query_timestep[n], T):
             # if t not in [0] + [T * (x + 1) // 3 - 1 for x in range(3)]:
             # if t not in [T - 1]:
