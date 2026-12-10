@@ -263,9 +263,9 @@ def get_3D_model_from_scene(
 
     if save_rerun_viz:
         rr.init("reconstruction", recording_id="v0.1")
-        # rr.connect_tcp()
+        # rr.connect_grpc()
         rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
-        rr.set_time_seconds("frame", 0)
+        rr.set_time("frame", duration=0)
         rr.log(
             "world/xyz",
             rr.Arrows3D(
@@ -273,7 +273,7 @@ def get_3D_model_from_scene(
                 colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]],
             ),
         )
-        rr.set_time_seconds("frame", rerun_viz_timestamp / 30)
+        rr.set_time("frame", duration=rerun_viz_timestamp / 30)
         for v in range(len(rgbimg)):
             h, w = scene.imshape
             fx, fy = scene.get_focals().cpu().numpy()[v]
@@ -891,12 +891,12 @@ def main_on_d3dgs_panoptic_scene(
         col = init_pt_cld[:, 3:6]
         seg = init_pt_cld[:, 6:7]
         rr.init("reconstruction", recording_id="v0.1")
-        # rr.connect_tcp()
-        rr.set_time_seconds("frame", 0 / 30)
+        # rr.connect_grpc()
+        rr.set_time("frame", duration=0 / 30)
         rr.log(f"point_cloud/sfm-full", rr.Points3D(xyz, colors=col, radii=rerun_radii))
         rr.log(f"point_cloud/sfm-full-seg", rr.Points3D(xyz, colors=col * seg, radii=rerun_radii))
         rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
-        rr.set_time_seconds("frame", 0)
+        rr.set_time("frame", duration=0)
         rr.log(
             "world/xyz",
             rr.Arrows3D(
@@ -925,7 +925,7 @@ def main_on_d3dgs_panoptic_scene(
             # moge_depths.append(depths)
             # moge_masks.append(mask)
             for t in range(0, n_frames, 10):
-                rr.set_time_seconds("frame", t / 30)
+                rr.set_time("frame", duration=t / 30)
                 c2w = torch.linalg.inv(extrinsics[selected_view_idx]).numpy()
                 rr.log(f"image/view-{view_idx}/rgb", rr.Image(rgbs[t].permute(1, 2, 0).numpy()))
                 # rr.log(f"image/view-{view_idx}/depth",

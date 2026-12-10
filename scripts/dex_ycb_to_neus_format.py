@@ -1126,9 +1126,9 @@ class SequenceLoader():
 
                 rr.init("dexycb_preprocessing", recording_id="v0.1")
                 if stream_rerun_viz:
-                    rr.connect_tcp()
+                    rr.connect_grpc()
                 rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
-                rr.set_time_seconds("frame", 0)
+                rr.set_time("frame", duration=0)
                 rr.log(
                     "world/xyz",
                     rr.Arrows3D(
@@ -1140,7 +1140,7 @@ class SequenceLoader():
                 radii_scale = 0.1
                 for t in range(n_frames):
                     t_input = t * n_subsample
-                    rr.set_time_seconds("frame", t / 12)
+                    rr.set_time("frame", duration=t / 12)
                     rr.log(f"{entity_prefix}mesh", rr.Mesh3D(
                         vertex_positions=np.asarray(meshes[frame_idx].vertices),
                         triangle_indices=np.asarray(meshes[frame_idx].faces),
@@ -1250,9 +1250,11 @@ class SequenceLoader():
                     assert colors.shape == (N, 4)
 
                     for n in range(N):
-                        rr.log(entity_format_str.format(f"track-{n}"), rr.Clear(recursive=True))
+                        for child, enabled in [("point", log_points), ("line", log_line_strips), ("error", log_error_lines)]:
+                            if enabled:
+                                rr.log(entity_format_str.format(f"track-{n}/{child}"), rr.Clear(recursive=False))
                         for t in range(query_timestep[n], T):
-                            rr.set_time_seconds("frame", t / 12)
+                            rr.set_time("frame", duration=t / 12)
 
                             # Log the point (special handling for invisible points)
                             if log_points:

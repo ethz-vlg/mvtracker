@@ -114,9 +114,11 @@ def log_tracks_to_rerun(
 
     for n in range(N):
         track_name = track_names[n] if track_names is not None else f"track-{n}"
-        rr.log(entity_format_str.format(track_name), rr.Clear(recursive=True))
+        for child, enabled in [("point", log_points), ("line", log_line_strips), ("error", log_error_lines)]:
+            if enabled:
+                rr.log(entity_format_str.format(f"{track_name}/{child}"), rr.Clear())
         for t in range(query_timestep[n], T):
-            rr.set_time_seconds("frame", t / fps)
+            rr.set_time("frame", duration=t / fps)
 
             # Log the point (special handling for invisible points)
             if log_points:
@@ -264,14 +266,14 @@ def visualize(seq, exp):
     assert track_colors.shape == (n_tracks, 4)
 
     rr.init("reconstruction", recording_id="v0.1")
-    rr.connect_tcp()
-    rr.set_time_seconds("frame", 0)
+    rr.connect_grpc()
+    rr.set_time("frame", duration=0)
     rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
     rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
                                     colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]]))
     for t in range(0, n_frames, log_n_skip_t):
         for v in range(0, n_views, log_n_skip_view):
-            rr.set_time_seconds("frame", t / 30)
+            rr.set_time("frame", duration=t / 30)
             if log_rgb:
                 rr.log(f"{seq}/rgb/view-{VIEWS[v]}/rgb",
                        rr.Image(rgbs[v, t]))

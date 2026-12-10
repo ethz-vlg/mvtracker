@@ -341,10 +341,10 @@ def main_preprocess_egoexo4d(
     for rerun_mode in rerun_modes:
         rr.init(f"3dpt", recording_id="v0.16")
         if rerun_mode == "stream":
-            rr.connect_tcp()
+            rr.connect_grpc()
 
         rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
-        rr.set_time_seconds("frame", 0)
+        rr.set_time("frame", duration=0)
         rr.log(
             "world/xyz",
             rr.Arrows3D(
@@ -355,7 +355,7 @@ def main_preprocess_egoexo4d(
 
         fps = 30
         for frame_idx in range(n_frames):
-            rr.set_time_seconds("frame", frame_idx / fps)
+            rr.set_time("frame", duration=frame_idx / fps)
 
             for cam_name in all_cams:
                 extr = extrs[cam_name] if cam_name in exo_cam_names else extrs[cam_name][frame_idx]

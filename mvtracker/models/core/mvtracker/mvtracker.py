@@ -450,7 +450,7 @@ class MVTracker(nn.Module):
             assert save_rerun_logs_output_rrd_path is not None
             import rerun as rr
             rr.init("3dpt", recording_id="v0.16")
-            rr.set_time_seconds("frame", 0)
+            rr.set_time("frame", duration=0)
 
         if self.stats_depth is not None:
             self.stats_depth += [(depths == 0).float().mean().item() * 100]
@@ -978,7 +978,7 @@ class PointcloudCorrBlock:
                 else:
                     bs = range(self.B // 2, self.B)
                 for b in bs:
-                    rr.set_time_seconds("frame", (t_start + b) / rerun_fps)
+                    rr.set_time("frame", duration=(t_start + b) / rerun_fps)
                     rr.log(f"fmaps/pyramid-{pyramid_level}", rr.Points3D(
                         xyz[b][mask[b]],
                         colors=fvec_colors[b][mask[b]],
@@ -989,7 +989,7 @@ class PointcloudCorrBlock:
             # Log neighbors
             if log_knn_neighbors and pyramid_level in [0, 1, 2, 3] and iteration in [0]:
                 for b in range(self.B):
-                    rr.set_time_seconds("frame", (t_start + b) / rerun_fps)
+                    rr.set_time("frame", duration=(t_start + b) / rerun_fps)
                     for n in range(min(neighbor_xyz.shape[1], knn_neighbors_to_log)):  # Iterate over queries
                         prefix = f"knn/track-{n:03d}/iter-{iteration}/pyramid-{pyramid_level}"
                         rr.log(f"{prefix}/queries", rr.Points3D(
