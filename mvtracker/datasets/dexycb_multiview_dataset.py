@@ -575,7 +575,7 @@ def rerun_viz_scene(entity_prefix, rgbs, depths, intrs, extrs, tracks, radii_sca
 
     # Initialize Rerun
     rr.init(f"3dpt", recording_id="v0.16")
-    rr.connect_tcp()
+    rr.connect_grpc()
 
     V, T, _, H, W = rgbs.shape
     _, N, _ = tracks.shape

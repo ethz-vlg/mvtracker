@@ -1126,7 +1126,7 @@ class SequenceLoader():
 
                 rr.init("dexycb_preprocessing", recording_id="v0.1")
                 if stream_rerun_viz:
-                    rr.connect_tcp()
+                    rr.connect_grpc()
                 rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
                 rr.set_time("frame", duration=0)
                 rr.log(

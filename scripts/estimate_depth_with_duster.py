@@ -263,7 +263,7 @@ def get_3D_model_from_scene(
 
     if save_rerun_viz:
         rr.init("reconstruction", recording_id="v0.1")
-        # rr.connect_tcp()
+        # rr.connect_grpc()
         rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
         rr.set_time("frame", duration=0)
         rr.log(
@@ -891,7 +891,7 @@ def main_on_d3dgs_panoptic_scene(
         col = init_pt_cld[:, 3:6]
         seg = init_pt_cld[:, 6:7]
         rr.init("reconstruction", recording_id="v0.1")
-        # rr.connect_tcp()
+        # rr.connect_grpc()
         rr.set_time("frame", duration=0 / 30)
         rr.log(f"point_cloud/sfm-full", rr.Points3D(xyz, colors=col, radii=rerun_radii))
         rr.log(f"point_cloud/sfm-full-seg", rr.Points3D(xyz, colors=col * seg, radii=rerun_radii))

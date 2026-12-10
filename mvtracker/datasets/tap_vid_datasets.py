@@ -417,7 +417,7 @@ class TapVidDataset(torch.utils.data.Dataset):
 
             rr.init("TAPVid-2D Estimated Depths", recording_id="v0.1")
             if stream:
-                rr.connect_tcp()
+                rr.connect_grpc()
             rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
             rr.set_time("frame", duration=0)

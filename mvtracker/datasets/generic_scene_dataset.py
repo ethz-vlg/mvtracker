@@ -254,7 +254,7 @@ class GenericSceneDataset(Dataset):
             import rerun as rr
             from mvtracker.utils.visualizer_rerun import log_pointclouds_to_rerun
             rr.init(f"3dpt", recording_id="v0.16")
-            rr.connect_tcp()
+            rr.connect_grpc()
             log_pointclouds_to_rerun(f"generic-1-before-norm", idx, rgbs[None], depths[None],
                                      intrs[None], extrs[None], depth_confs[None], [1.0])
             log_pointclouds_to_rerun(f"generic-2-after-norm", idx, rgbs[None], depths[None],

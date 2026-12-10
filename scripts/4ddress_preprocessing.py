@@ -403,7 +403,7 @@ def extract_4d_dress_data(
     for rerun_mode in rerun_modes:
         rr.init(f"3dpt", recording_id="v0.16")
         if rerun_mode == "stream":
-            rr.connect_tcp()
+            rr.connect_grpc()
 
         rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
         rr.set_time("frame", duration=0)

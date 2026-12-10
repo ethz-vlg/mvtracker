@@ -758,7 +758,7 @@ def compute_scene_norm(
 # import rerun as rr
 if __name__ == "__main__":
 #     rr.init("3dpt", recording_id="v0.1")
-#     rr.connect_tcp("0.0.0.0:9876")
+#     rr.connect_grpc("rerun+http://0.0.0.0:9876/proxy")
 #     rr.set_time("frame", duration=0)
 #     rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
 #                                             colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]]))

@@ -115,7 +115,7 @@ def main():
     # Visualize results
     rr.init("3dpt", recording_id="v0.16")
     if args.rerun == "stream":
-        rr.connect_tcp()
+        rr.connect_grpc()
     elif args.rerun == "spawn":
         rr.spawn()
     log_pointclouds_to_rerun(

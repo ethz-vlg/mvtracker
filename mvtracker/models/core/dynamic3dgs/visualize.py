@@ -264,7 +264,7 @@ def visualize(seq, exp):
     assert track_colors.shape == (n_tracks, 4)
 
     rr.init("reconstruction", recording_id="v0.1")
-    rr.connect_tcp()
+    rr.connect_grpc()
     rr.set_time("frame", duration=0)
     rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
     rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],

@@ -338,7 +338,7 @@ def merge_annotations(
         #     continue
         #
         # rr.init("reconstruction", recording_id="v0.1")
-        # rr.connect_tcp()
+        # rr.connect_grpc()
         # rr.log("/", rr.ViewCoordinates.LEFT_HAND_Y_DOWN, static=True)
         # rr.set_time("frame", duration=0)
         # rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
@@ -444,7 +444,7 @@ def merge_annotations(
     if rerun_logging:
         rr.init("reconstruction", recording_id="v0.1")
         if rerun_stream_only:
-            rr.connect_tcp()
+            rr.connect_grpc()
         rr.set_time("frame", duration=0)
         rr.log("/", rr.ViewCoordinates.LEFT_HAND_Y_DOWN, static=True)
         rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
