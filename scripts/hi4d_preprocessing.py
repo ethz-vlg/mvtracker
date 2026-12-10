@@ -375,7 +375,7 @@ def extract_hi4d_action_to_pkl(
             rr.connect_tcp()
 
         rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
-        rr.set_time_seconds("frame", 0)
+        rr.set_time("frame", duration=0)
         rr.log(
             "world/xyz",
             rr.Arrows3D(
@@ -398,7 +398,7 @@ def extract_hi4d_action_to_pkl(
 
         fps = 30
         for frame_idx in range(n_frames):
-            rr.set_time_seconds("frame", frame_idx / fps)
+            rr.set_time("frame", duration=frame_idx / fps)
             for cam_name in cam_names:
                 extr = extrs[cam_name]
                 intr = intrs[cam_name]

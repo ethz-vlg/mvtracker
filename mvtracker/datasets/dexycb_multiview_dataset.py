@@ -595,7 +595,7 @@ def rerun_viz_scene(entity_prefix, rgbs, depths, intrs, extrs, tracks, radii_sca
 
     for v in range(V):  # Iterate over views
         for t in range(T):  # Iterate over frames
-            rr.set_time_seconds("frame", t / fps)
+            rr.set_time("frame", duration=t / fps)
 
             # Log RGB image
             rgb_image = rgbs[v, t].permute(1, 2, 0).cpu().numpy()
@@ -641,7 +641,7 @@ def rerun_viz_scene(entity_prefix, rgbs, depths, intrs, extrs, tracks, radii_sca
     c = (x - x.min()) / (x.max() - x.min() + 1e-8)
     colors = (matplotlib.colormaps["gist_rainbow"](c)[:, :3] * 255).astype(np.uint8)
     for t in range(T):
-        rr.set_time_seconds("frame", t / fps)
+        rr.set_time("frame", duration=t / fps)
         rr.log(
             f"{entity_prefix}tracks/points",
             rr.Points3D(positions=tracks[t], colors=colors, radii=0.01 * radii_scale),

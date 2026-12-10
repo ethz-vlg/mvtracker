@@ -298,7 +298,7 @@ class PanopticStudioDatasetSoM(BaseDataset):
 
                 bg_geometry.append((torch.from_numpy(world_coords), torch.from_numpy(world_coords), torch.from_numpy(rgb_colors)))
 
-                rr.set_time_seconds("frame", query_idx / 30)
+                rr.set_time("frame", duration=query_idx / 30)
                 rr.log(f"world/points/view_{v}_foreground", rr.Points3D(positions=world_coords, colors=rgb_colors * 255.0))
 
 
@@ -759,7 +759,7 @@ def compute_scene_norm(
 if __name__ == "__main__":
 #     rr.init("3dpt", recording_id="v0.1")
 #     rr.connect_tcp("0.0.0.0:9876")
-#     rr.set_time_seconds("frame", 0)
+#     rr.set_time("frame", duration=0)
 #     rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
 #                                             colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]]))
 
@@ -775,13 +775,13 @@ if __name__ == "__main__":
 #     points, normals, colors = d.get_bkgd_points(num_samples=100_000)
 #     print(points.dtype)
 
-#     rr.set_time_seconds("frame", 0)
+#     rr.set_time("frame", duration=0)
 #     rr.log(f"world/points/final_background", rr.Points3D(positions=points, colors=colors * 255.0))
 #     print("Done.")
 
 #     # # Get foreground points
 #     points, normals, colors = d.get_foreground_points(num_samples=40_000)
-#     rr.set_time_seconds("frame", 0)
+#     rr.set_time("frame", duration=0)
 #     rr.log(f"world/points/final_foreground", rr.Points3D(positions=points, colors=colors * 255.0))
 #     print("Done.")
 
@@ -798,7 +798,7 @@ if __name__ == "__main__":
 #     # # # Loop through 150 frames and log the corresponding points
 #     # # num_frames = tracks_3d.shape[1]  # 150 frames
 #     # # for frame_idx in range(num_frames):
-#     # #     rr.set_time_seconds("frame", frame_idx)
+#     # #     rr.set_time("frame", duration=frame_idx)
 
 #     # #     # Get the 3D positions for the current frame
 #     # #     frame_tracks = tracks_3d[:, frame_idx, :]  # Shape: (35418, 3)
@@ -808,5 +808,5 @@ if __name__ == "__main__":
 #     # #     visible_tracks = frame_tracks[frame_visibles > 0]
 #     # #     visible_colors = colors[frame_visibles > 0]
 
-#     # #     rr.set_time_seconds("frame", frame_idx / 30)
+#     # #     rr.set_time("frame", duration=frame_idx / 30)
 #     # #     rr.log(f"world/tracks_3d", rr.Points3D(positions=visible_tracks, colors=visible_colors))

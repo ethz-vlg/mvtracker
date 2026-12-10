@@ -340,7 +340,7 @@ def merge_annotations(
         # rr.init("reconstruction", recording_id="v0.1")
         # rr.connect_tcp()
         # rr.log("/", rr.ViewCoordinates.LEFT_HAND_Y_DOWN, static=True)
-        # rr.set_time_seconds("frame", 0)
+        # rr.set_time("frame", duration=0)
         # rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
         #                                 colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]]))
         #
@@ -355,7 +355,7 @@ def merge_annotations(
         # seq = os.path.basename(scene_root)
         # for t in range(0, n_frames, rerun_log_n_skip_t):
         #     for v in rerun_views_to_viz:
-        #         rr.set_time_seconds("frame", t / 30)
+        #         rr.set_time("frame", duration=t / 30)
         #         depth_values = d3dgs_depths[v, t].ravel()
         #         valid_mask = depth_values > 0
         #         y, x = np.indices((h, w))
@@ -445,7 +445,7 @@ def merge_annotations(
         rr.init("reconstruction", recording_id="v0.1")
         if rerun_stream_only:
             rr.connect_tcp()
-        rr.set_time_seconds("frame", 0)
+        rr.set_time("frame", duration=0)
         rr.log("/", rr.ViewCoordinates.LEFT_HAND_Y_DOWN, static=True)
         rr.log("world/xyz", rr.Arrows3D(vectors=[[1, 0, 0], [0, 2, 0], [0, 0, 3]],
                                         colors=[[255, 0, 0], [0, 255, 0], [0, 0, 255]]))
@@ -453,7 +453,7 @@ def merge_annotations(
         seq = os.path.basename(scene_root)
         for t in range(0, n_frames, rerun_log_n_skip_t):
             for v in rerun_views_to_viz:
-                rr.set_time_seconds("frame", t / 30)
+                rr.set_time("frame", duration=t / 30)
                 if rerun_log_rgb:
                     rr.log(f"{seq}/rgb/view-{views[v]}/rgb", rr.Image(rgbs[v, t]))
                     rr.log(f"{seq}/rgb/view-{views[v]}", rr.Pinhole(image_from_camera=k[v], width=w, height=h))

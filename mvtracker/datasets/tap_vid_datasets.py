@@ -420,7 +420,7 @@ class TapVidDataset(torch.utils.data.Dataset):
                 rr.connect_tcp()
             rr.log("world", rr.ViewCoordinates.RIGHT_HAND_Z_UP, static=True)
 
-            rr.set_time_seconds("frame", 0)
+            rr.set_time("frame", duration=0)
             rr.log(
                 "world/xyz",
                 rr.Arrows3D(
@@ -429,7 +429,7 @@ class TapVidDataset(torch.utils.data.Dataset):
                 ),
             )
             for t in range(T):
-                rr.set_time_seconds("frame", t / 12)
+                rr.set_time("frame", duration=t / 12)
                 rgb = rgbs[t].permute(1, 2, 0).numpy()
 
                 # Log the depth used for 3D tracking
@@ -534,7 +534,7 @@ class TapVidDataset(torch.utils.data.Dataset):
                     track_name = track_names[n] if track_names is not None else f"track-{n}"
                     rr.log(entity_format_str.format(track_name, rr.Clear(recursive=True)))
                     for t in range(query_timestep[n], T):
-                        rr.set_time_seconds("frame", t / 12)
+                        rr.set_time("frame", duration=t / 12)
 
                         # Log the point (special handling for invisible points)
                         if log_points:
